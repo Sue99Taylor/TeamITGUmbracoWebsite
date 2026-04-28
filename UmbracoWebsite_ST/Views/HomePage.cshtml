@@ -1,6 +1,10 @@
 ﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<HomePage>
 @{
     Layout = "_Layout.cshtml";
+    var heading = string.IsNullOrWhiteSpace(Model.Heading) ? "Team ITG News" : Model.Heading;
+    var description = string.IsNullOrWhiteSpace(Model.Description)
+        ? "Browse the latest stories and updates from Team ITG News."
+        : Model.Description;
 }
 
 <!-- ======= Hero Section ======= -->
@@ -12,8 +16,9 @@
             <div class="carousel-item active" style="background-image: url(@Model.HeroImage?.Url())">
                 <div class="carousel-container">
                     <div class="container">
-                        <h2 class="animate__animated animate__fadeInDown">@Model.Heading</h2>
-                        <p class="animate__animated animate__fadeInUp">@Model.Description</p>
+                        <h1 class="animate__animated animate__fadeInDown">@heading</h1>
+                        <p class="animate__animated animate__fadeInUp">@description</p>
+                        <a class="btn-get-started animate__animated animate__fadeInUp scrollto" href="#news">Browse Latest Stories</a>
                     </div>
                 </div>
             </div>
@@ -23,7 +28,4 @@
 </section>
 <!-- End Hero -->
 
-
-
 @await Component.InvokeAsync("PagedNewsList")
-

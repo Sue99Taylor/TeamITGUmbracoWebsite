@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Net.Http.Headers;
 using TeamITG.Interview.Website.Web.Services;
 
 namespace TeamITG.Interview.Website
@@ -31,6 +33,20 @@ namespace TeamITG.Interview.Website
         /// </remarks>
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddAntiforgery(options =>
+            {
+                options.HeaderName = "RequestVerificationToken";
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.SameSite = SameSiteMode.Lax;
+            });
+
+            services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.KnownNetworks.Clear();
+                options.KnownProxies.Clear();
+            });
 
             // Dependency Injection (NOTE: could write an extension method to keep these tidy)
             services.AddScoped<IWebsiteContentService, WebsiteContentService>();
@@ -52,10 +68,50 @@ namespace TeamITG.Interview.Website
         /// <param name="env">The web hosting environment.</param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            app.UseForwardedHeaders();
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
+            else
+            {
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+
+            app.Use(async (context, next) =>
+            {
+                context.Response.OnStarting(() =>
+                {
+                    var headers = context.Response.Headers;
+                    headers[HeaderNames.XContentTypeOptions] = "nosniff";
+                    headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+                    headers["Permissions-Policy"] = "camera=(), geolocation=(), microphone=()";
+                    headers["X-Frame-Options"] = "SAMEORIGIN";
+
+                    if (!context.Request.Path.StartsWithSegments("/umbraco", StringComparison.OrdinalIgnoreCase))
+                    {
+                        headers["Content-Security-Policy"] =
+                            "default-src 'self'; " +
+                            "script-src 'self'; " +
+                            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+                            "font-src 'self' https://fonts.gstatic.com data:; " +
+                            "img-src 'self' data: https:; " +
+                            "connect-src 'self'; " +
+                            "object-src 'none'; " +
+                            "base-uri 'self'; " +
+                            "form-action 'self'; " +
+                            "frame-ancestors 'self'; " +
+                            "upgrade-insecure-requests";
+                    }
+
+                    return Task.CompletedTask;
+                });
+
+                await next();
+            });
 
             app.UseUmbraco()
                 .WithMiddleware(u =>

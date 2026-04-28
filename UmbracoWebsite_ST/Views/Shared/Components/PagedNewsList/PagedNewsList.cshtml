@@ -1,23 +1,21 @@
 ﻿@using TeamITG.Interview.Website.Web.ViewModels;
 @model PagedNewsList
 
-
-
-<section id="services" class="services">
-
-      <div class="container">
+<section id="news" class="services news-list">
+    <div class="container">
         <div class="section-title">
-            <h2>*News*</h2>
+            <h2>Latest News</h2>
+            <p>Browse recent stories from the Team ITG News feed.</p>
         </div>
-            
+
+        @Html.AntiForgeryToken()
+
         <partial name="/Views/Shared/_NewsItems.cshtml" />
-       
 
-        <div class="row">    
-            <a id="click-more-news-link" href="#">Show More...</a>
+        <div class="row">
+            <div class="col-12 text-center">
+                <button id="click-more-news-link" class="more-news-link" type="button">Show More Stories</button>
+            </div>
         </div>
-      </div>
+    </div>
 </section>
-
-
-

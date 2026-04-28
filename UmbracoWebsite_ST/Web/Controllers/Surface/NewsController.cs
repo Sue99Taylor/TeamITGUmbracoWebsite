@@ -12,6 +12,7 @@ namespace TeamITG.Interview.Website.Web.Controllers.Surface
 {
     public class NewsController : SurfaceController
     {
+        private const int MaxPageNumber = 1000;
         private readonly IWebsiteContentService _contentService;
 
         public NewsController(IUmbracoContextAccessor umbracoContextAccessor, IUmbracoDatabaseFactory databaseFactory, 
@@ -21,9 +22,15 @@ namespace TeamITG.Interview.Website.Web.Controllers.Surface
             _contentService = contentService;
         }
 
-        [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> GetNews(int pageNumber)
         {
+            if (pageNumber < 1 || pageNumber > MaxPageNumber)
+            {
+                return BadRequest();
+            }
+
             var model = await _contentService.GetNewsItems(pageNumber);
             var result =  PartialView("_NewsItems", model);
 

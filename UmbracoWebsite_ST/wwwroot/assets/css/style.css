@@ -136,6 +136,10 @@ h6 {
   color: #5cb874;
 }
 
+#header .logo a:hover {
+  color: #3d8e5a;
+}
+
 #header .logo img {
   max-height: 40px;
 }
@@ -600,6 +604,20 @@ section {
   color: #919191;
 }
 
+.footer-links {
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0 12px;
+}
+
+.footer-links a:hover {
+  color: #d7f0df;
+}
+
 /*--------------------------------------------------------------
 # Featured Services
 --------------------------------------------------------------*/
@@ -799,6 +817,55 @@ section {
   line-height: 24px;
   font-size: 14px;
   margin-bottom: 0;
+}
+
+.news-list .news-card {
+  width: 100%;
+  padding: 48px 28px;
+}
+
+.news-list .news-card-date {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5cb874;
+}
+
+.news-list .news-card h3 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+.news-list .news-card h3 a {
+  color: #222222;
+}
+
+.news-list .news-card h3 a:hover {
+  color: #5cb874;
+}
+
+.more-news-link {
+  font-family: "Raleway", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5cb874;
+  background: transparent;
+  border: 2px solid #5cb874;
+  border-radius: 4px;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.more-news-link:hover,
+.more-news-link:focus {
+  background: #5cb874;
+  color: #ffffff;
 }
 
 .services .icon-box:hover {
@@ -1118,6 +1185,49 @@ section {
   padding: 0;
 }
 
+.news-article .portfolio-info h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.news-article .portfolio-description {
+  padding-top: 0;
+}
+
+.news-article .portfolio-description h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.news-article-kicker {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5cb874;
+}
+
+.news-article-image {
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.news-article-body p {
+  margin-bottom: 1.25rem;
+}
+
+.news-article-body h2,
+.news-article-body h3,
+.news-article-body h4 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
 /*--------------------------------------------------------------
 # Team
 --------------------------------------------------------------*/
@@ -1393,6 +1503,15 @@ section {
 
   .breadcrumbs ol li {
     display: inline-block;
+  }
+
+  .news-article .portfolio-description h1 {
+    font-size: 28px;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    margin: 6px 10px;
   }
 }
 

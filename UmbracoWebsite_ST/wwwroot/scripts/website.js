@@ -2,12 +2,16 @@ $(document).ready(function () {
     $("#click-more-news-link").on("click", function () {
         var thisPage = $('#PageNumber')[0].value;
         var thisPageNumber = parseInt(thisPage);
-        var pageData = { pageNumber: thisPageNumber + 1 }
+        var pageData = { pageNumber: thisPageNumber + 1 };
+        var antiForgeryToken = $('input[name="__RequestVerificationToken"]').val();
         $.ajax(
             {
                 url: "/umbraco/surface/news/getnews",
+                headers: {
+                    RequestVerificationToken: antiForgeryToken
+                },
                 data: pageData,
-                type: "GET",
+                type: "POST",
                 success: function (html) {
                     var pn = $('#PageNumber');
                     $(pn).remove();
